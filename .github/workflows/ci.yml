@@ -55,6 +55,9 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: .
+          pull: true
+          build-args: |
+            APT_CACHE_BUST=${{ github.run_id }}
           platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.meta.outputs.tags }}

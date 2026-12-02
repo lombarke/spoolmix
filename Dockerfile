@@ -1,7 +1,10 @@
 FROM python:3.12-slim
 
 # Pull in Debian security fixes the base image hasn't caught up with yet (Trivy flags them otherwise).
-RUN apt-get update \
+# CI passes a new APT_CACHE_BUST on every run so a cached layer can't hide newer fixes.
+ARG APT_CACHE_BUST=0
+RUN echo "apt refresh ${APT_CACHE_BUST}" \
+    && apt-get update \
     && apt-get upgrade -y \
     && rm -rf /var/lib/apt/lists/*
 
